@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Armazém do Chopp • Mallet - PR</title>
+  <link rel="icon" href="assets/favicon-32.png" type="image/png">
+  <meta name="description"
+    content="Armazém do Chopp em Mallet - PR. Chopp gelado, porções e promoções. Peça no WhatsApp ou venha pro Centro!" />
+
+  <style>
+    :root {
+      /* Tema amarelo estilo Instagram (quente, limpo e vibrante) */
+      --bg1: #fff7d6;
+      --bg2: #fff1b3;
+      --card: #ffffff;
+      --text: #151515;
+      --muted: #5a5a5a;
+      --accent: #ffcc00;
+      /* amarelo principal */
+      --accent2: #ffb300;
+      /* amarelo mais quente */
+      --green: #25D366;
+      /* whatsapp */
+      --border: rgba(0, 0, 0, .08);
+      --shadow: 0 14px 34px rgba(0, 0, 0, .10);
+      --radius: 18px;
+      --max: 1100px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(255, 204, 0, .35), transparent 60%),
+        radial-gradient(800px 450px at 110% 10%, rgba(255, 179, 0, .25), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 22px
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+
+    .logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #ffe07a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, .15);
+      border: 1px solid rgba(0, 0, 0, .08);
+      overflow: hidden;
+    }
+
+
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .navlinks a {
+      color: var(--muted);
+      font-weight: 750
+    }
+
+    .navlinks a:hover {
+      color: var(--text)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .7);
+      color: var(--text);
+      font-weight: 850;
+      transition: .18s transform, .18s background;
+      gap: 10px;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, .06);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .92)
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #ffe07a);
+      border-color: transparent;
+    }
+
+    .btn.whats {
+      background: linear-gradient(135deg, var(--green), #7CFFB2);
+      border-color: transparent;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, .90);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 22px 0 10px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .hero-left {
+      padding: 24px
+    }
+
+    .kicker {
+      color: var(--muted);
+      font-weight: 850
+    }
+
+    h1 {
+      margin: 10px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08
+    }
+
+    .lead {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 16.5px
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px
+    }
+
+    .badge {
+      background: rgba(255, 204, 0, .18);
+      border: 1px solid rgba(0, 0, 0, .06);
+      padding: 8px 10px;
+      border-radius: 999px;
+      color: #3a2b00;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .hero-right {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .promo {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, .06);
+      background: linear-gradient(135deg, rgba(255, 204, 0, .30), rgba(255, 255, 255, .70));
+    }
+
+    .promo h3 {
+      margin: 0 0 6px
+    }
+
+    .promo p {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .promo strong {
+      color: var(--text)
+    }
+
+    section {
+      padding: 18px 0
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 22px
+    }
+
+    .section-title span {
+      color: var(--muted);
+      font-weight: 750
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (max-width: 620px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .item {
+      padding: 16px
+    }
+
+    .item h3 {
+      margin: 0 0 4px;
+      font-size: 16px
+    }
+
+    .item p {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .price {
+      margin-top: 10px;
+      font-weight: 1000
+    }
+
+    .price small {
+      color: var(--muted);
+      font-weight: 800
+    }
+
+    .split {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 900px) {
+      .split {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 320px;
+      background: rgba(255, 255, 255, .7);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 18px 0 34px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap
+    }
+
+    .tiny {
+      font-size: 13px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo-wrap">
+      <img class="logo-img" src="assets/logo-armazem-transparente.png" alt="Logo Armazém do Chopp">
+    </div>
+
+    <div class="container nav">
+      <div class="brand">
+        <!--<div class="logo">🍺</div>
+        <div>
+          <div style="font-size:14px;color:#2b2b2b;font-weight:1000;letter-spacing:.5px">ARMAZÉM DO CHOPP</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:800">Mallet - PR • Centro</div>
+        </div>-->
+      </div>
+
+      <nav class="navlinks">
+        <a href="#promos">Promoções</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#local">Local</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn whats"
+        href="https://wa.me/5542999152437?text=Olá!%20Quero%20fazer%20um%20pedido%20no%20Armazém%20do%20Chopp."
+        target="_blank" rel="noopener">
+        💬 Pedir no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="card hero-left">
+        <div class="kicker">Bem-vindo ao</div>
+        <h1>Armazém do Chopp — <span style="color:#b87d00">chopp gelado</span> e clima de resenha 🍻</h1>
+        <p class="lead">
+          Promoções, porções e aquele atendimento rápido. Peça no WhatsApp ou vem pro Armazém!
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="#promos">🔥 Ver promoções</a>
+          <a class="btn primary" href="https://www.instagram.com/armazemdochoppmallet/" target="_blank" rel="noopener">
+            📸 Instagram
+          </a>
+          <a class="btn primary" href="#local">📍 Como chegar</a>
+        </div>
+
+        <!--<div class="badges">
+          <div class="badge">Chopp 400ml</div>
+          <div class="badge">Porções</div>
+          <div class="badge">Promo no fim de semana</div>
+          <div class="badge">Peça no WhatsApp</div>
+        </div>-->
+      </div>
+
+      <div class="card hero-right">
+        <div class="promo">
+          <h3>Promoção do fim de semana</h3>
+          <p><strong>2 chopp Brahma 400ml por R$ 15,00</strong></p>
+          <p>Válido sábado e domingo • durante toda noite</p>
+        </div>
+
+        <div class="promo" style="background: linear-gradient(135deg, rgba(37,211,102,.20), rgba(255,255,255,.75));">
+          <h3>Reservas / dúvidas</h3>
+          <p>Chama que a gente responde rapidinho.</p>
+          <div style="margin-top:12px">
+            <a class="btn whats"
+              href="https://wa.me/5542999152437?text=Olá!%20Quero%20reservar%20uma%20mesa%20no%20Armazém%20do%20Chopp."
+              target="_blank" rel="noopener">✅ Reservar mesa</a>
+          </div>
+        </div>
+
+        <div class="promo" style="background: rgba(255,255,255,.85);">
+          <h3>Horário</h3>
+          <p><strong>Sex e Sáb:</strong> 18h – 02h<br /><strong>Dom:</strong> 18h – 00h</p>
+          <p style="margin-top:8px"><small style="color:var(--muted)">(me diga o horário real que eu ajusto)</small></p>
+        </div>
+      </div>
+    </div>
+
+    <section id="promos">
+      <div class="section-title">
+        <h2>Promoções</h2>
+        <span>sempre atualizado</span>
+      </div>
+
+      <div class="grid">
+        <div class="card item">
+          <h3>2 Chopp Brahma 400ml</h3>
+          <p>Válido sábado e domingo • noite toda</p>
+          <div class="price">R$ 15,00 <small>/ combo</small></div>
+        </div>
+        <div class="card item">
+          <h3>Promo 2 (exemplo)</h3>
+          <p>Troque por outra oferta do dia</p>
+          <div class="price">R$ 0,00 <small>/ ajustar</small></div>
+        </div>
+        <div class="card item">
+          <h3>Promo 3 (exemplo)</h3>
+          <p>Happy hour / combo / porção</p>
+          <div class="price">R$ 0,00 <small>/ ajustar</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <div class="section-title">
+        <h2>Cardápio</h2>
+        <span>simples e direto</span>
+      </div>
+
+      <div class="grid">
+        <div class="card item">
+          <h3>Chopp 400ml</h3>
+          <p>Claro / escuro (ajuste como preferir)</p>
+          <div class="price">R$ 0,00 <small>/ ajustar</small></div>
+        </div>
+        <div class="card item">
+          <h3>Porção (exemplo)</h3>
+          <p>Batata, calabresa, frango…</p>
+          <div class="price">R$ 0,00 <small>/ ajustar</small></div>
+        </div>
+        <div class="card item">
+          <h3>Bebidas (exemplo)</h3>
+          <p>Refrigerante / água / long neck</p>
+          <div class="price">R$ 0,00 <small>/ ajustar</small></div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <a class="btn whats"
+          href="https://wa.me/5542999152437?text=Olá!%20Quero%20o%20cardápio%20completo%20do%20Armazém%20do%20Chopp."
+          target="_blank" rel="noopener">
+          📲 Pedir cardápio completo no WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <section id="local">
+      <div class="section-title">
+        <h2>Localização</h2>
+        <span>Rua Vicente Machado, 271 • Centro</span>
+      </div>
+
+      <div class="split">
+        <div class="card item">
+          <h3>Endereço</h3>
+          <p>
+            Rua Vicente Machado, 271<br />
+            Centro, Mallet - PR
+          </p>
+
+          <p style="margin-top:10px;color:var(--muted)">
+            📞 WhatsApp: (42) 99915-2437<br />
+            📸 Instagram: @armazemdochoppmallet
+          </p>
+
+          <div class="actions" style="margin-top:14px">
+            <a class="btn"
+              href="https://www.google.com/maps/search/?api=1&query=Rua%20Vicente%20Machado%2C%20271%20Centro%2C%20Mallet%20-%20PR"
+              target="_blank" rel="noopener">🗺️ Abrir no Maps</a>
+
+            <a class="btn" href="#contato">☎️ Contato</a>
+          </div>
+        </div>
+
+        <div class="map card">
+          <iframe
+            src="https://www.google.com/maps?q=Rua%20Vicente%20Machado%2C%20271%20Centro%2C%20Mallet%20-%20PR&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa Armazém do Chopp">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="section-title">
+        <h2>Contato</h2>
+        <span>peça / reserve / tire dúvidas</span>
+      </div>
+
+      <div class="grid">
+        <div class="card item">
+          <h3>WhatsApp</h3>
+          <p>Pedidos, reservas e informações</p>
+          <div style="margin-top:12px">
+            <a class="btn whats"
+              href="https://wa.me/5542999152437?text=Olá!%20Quero%20falar%20com%20o%20Armazém%20do%20Chopp."
+              target="_blank" rel="noopener">Abrir WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="card item">
+          <h3>Instagram</h3>
+          <p>Fotos, stories e promoções</p>
+          <div style="margin-top:12px">
+            <a class="btn" href="https://www.instagram.com/armazemdochoppmallet/" target="_blank" rel="noopener">📸 Ver
+              Instagram</a>
+          </div>
+        </div>
+
+        <div class="card item">
+          <h3>Avaliar no Google</h3>
+          <p>Sua avaliação ajuda demais 🙏</p>
+          <div style="margin-top:12px">
+            <!-- Se você me mandar o link do Google (ficha), eu coloco aqui -->
+            <a class="btn" href="#" onclick="alert('Me envie o link do Google que eu coloco aqui 😊'); return false;">
+              ⭐ Avaliar agora
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <strong>Armazém do Chopp</strong><br />
+          <span class="tiny">© <span id="year"></span> • Mallet - PR</span>
+        </div>
+        <!--<div class="tiny">
+          Site leve, rápido e no estilo Instagram (amarelo).<br />
+          <span style="color:var(--muted)">Pronto pra publicar e depois expandir (cardápio completo, pedidos,
+            etc.).</span>
+        </div>-->
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>
